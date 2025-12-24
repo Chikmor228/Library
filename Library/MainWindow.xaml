@@ -1,0 +1,63 @@
+﻿<Window x:Class="Library.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Личная библиотека" Height="500" Width="900">
+
+    <Window.Resources>
+        <!-- стартовая светлая тема -->
+        <SolidColorBrush x:Key="BgBrush" Color="White"/>
+        <SolidColorBrush x:Key="FgBrush" Color="Black"/>
+    </Window.Resources>
+
+    <DockPanel Margin="10" Background="{DynamicResource BgBrush}">
+        <StackPanel DockPanel.Dock="Top" Orientation="Vertical">
+
+            <StackPanel Orientation="Horizontal" Margin="0 0 0 5">
+                <Button Content="Добавить" Width="100" Click="Add_Click"
+                        Foreground="{DynamicResource FgBrush}"
+                        Background="{DynamicResource BgBrush}"/>
+                <Button Content="Редактировать" Width="120" Margin="5 0" Click="Edit_Click"
+                        Foreground="{DynamicResource FgBrush}"
+                        Background="{DynamicResource BgBrush}"/>
+                <Button Content="Удалить" Width="100" Click="Delete_Click"
+                        Foreground="{DynamicResource FgBrush}"
+                        Background="{DynamicResource BgBrush}"/>
+                <Button Content="Сменить тему" Margin="20 0" Click="Theme_Click"
+                        Foreground="{DynamicResource FgBrush}"
+                        Background="{DynamicResource BgBrush}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0 0 0 10">
+                <Label Content="Поиск:" VerticalAlignment="Center"
+                       Foreground="{DynamicResource FgBrush}"/>
+                <TextBox x:Name="SearchBox" Width="200" Margin="5 0"
+                         TextChanged="FilterChanged"
+                         Background="{DynamicResource BgBrush}"
+                         Foreground="{DynamicResource FgBrush}"/>
+                <Label Content="Статус:" Margin="20 0 0 0" VerticalAlignment="Center"
+                       Foreground="{DynamicResource FgBrush}"/>
+                <ComboBox x:Name="StatusFilterBox"
+                          Width="150"
+                          DisplayMemberPath="ReadindStatus"
+                          SelectionChanged="FilterChanged"
+                          Background="{DynamicResource BgBrush}"
+                          Foreground="{DynamicResource FgBrush}"/>
+            </StackPanel>
+        </StackPanel>
+
+        <DataGrid x:Name="BooksGrid"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  Background="{DynamicResource BgBrush}"
+                  Foreground="{DynamicResource FgBrush}">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Binding="{Binding BookName}"/>
+                <DataGridTextColumn Header="Год" Binding="{Binding Year}"/>
+                <DataGridTextColumn Header="Автор" Binding="{Binding Authors.Surname}"/>
+                <DataGridTextColumn Header="Жанр" Binding="{Binding Genres.Genre}"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Statuses.ReadindStatus}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
